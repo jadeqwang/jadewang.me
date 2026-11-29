@@ -5,7 +5,7 @@ Notes for Claude Code working on **jadewang.me**: a one-page music site for the 
 ## Shape of the project
 
 - Static site served by GitHub Pages from `main` (root). **No build step, no framework, no package.json.** Keep it that way unless the owner asks otherwise.
-- `index.html` holds all content. `assets/css/site.css` holds all styles. `assets/js/site.js` is progressive enhancement only, so the page must still work without it.
+- `index.html` holds all content except lyrics. `lyrics/index.html` (served at `/lyrics/`) has the words to the released songs; it shares `site.css`, the header and the footer, and is linked from under the tracklist and from the footer (not the nav, which has no room at 390px). `assets/css/site.css` holds all styles. `assets/js/site.js` is progressive enhancement only, so the page must still work without it.
 - Paths are root-absolute (`/assets/...`) because the site is served at the domain root. Preview with `python3 -m http.server` from the repo root, not by opening the file directly.
 - `CNAME` contains `jadewang.me`. Don't delete it.
 
@@ -41,11 +41,12 @@ The palette comes from the album artwork and matches the printed MOO card.
 ## Common tasks
 
 - **Tracklist changes:** edit the `<ol class="tracklist">`; status classes are documented in the HTML comment above it and in README.md. Released songs link both the title and "Watch →" to the YouTube video.
+- **Lyrics changes:** edit `lyrics/index.html`. Each song is an `<article class="song">` whose words sit between `LYRICS START: Song` / `LYRICS END: Song` comments: one `<p class="stanza">` per stanza, one `<span class="line">` per line, words verbatim, no section labels (Verse, Chorus), `lang="zh-Hans"` on Chinese. Only released songs, in release order, numbered as in the tracklist; a new song also needs a row in the song index at the top. Moongazing's English translations are the `class="line gloss"` lines.
 - **New or replaced images:** export both `.webp` and `.jpg` (quality ~82) into `assets/img/`, keep `width`/`height` attributes accurate, and use `loading="lazy"` for anything below the hero.
 - **Link preview image:** `assets/img/og-image.jpg` is 1200×630. If the name or tagline changes, regenerate it to match.
 
 ## Before committing
 
-- Check the page at 1440px and 390px wide. There should be no horizontal scroll, and the nav fits on one row at 390.
+- Check both pages (`/` and `/lyrics/`) at 1440px and 390px wide. There should be no horizontal scroll, and the nav fits on one row at 390.
 - Keep tap targets at least 44px tall and text contrast at least 4.5:1.
-- Keep the HTML valid (e.g. `npx html-validate index.html`).
+- Keep the HTML valid (e.g. `npx html-validate index.html lyrics/index.html`).

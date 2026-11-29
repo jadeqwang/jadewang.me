@@ -2,7 +2,7 @@
 
 Music site for **Jade Q Wang** and **Rare Earth**, an album released one song at a time.
 
-It's a single static page: plain HTML, CSS and a little JavaScript. There's no build step and nothing to install.
+It's a static site, one main page plus a lyrics page: plain HTML, CSS and a little JavaScript. There's no build step and nothing to install.
 
 ## Before it goes live
 
@@ -31,6 +31,8 @@ Then open http://localhost:8000. The Spotify player only loads when you're onlin
 
 For a released song, also turn the title into a link to the same video: `<a class="track-title" href="YOUTUBE_LINK">SONG</a>`. Then add the song to the "Rare Earth (album)" playlist in Spotify. The *Listen* player shows that playlist, so it updates on its own.
 
+**Add or change lyrics.** Edit `lyrics/index.html`. Each song's words sit between its `LYRICS START` and `LYRICS END` comments: one `<p class="stanza">` per stanza and one `<span class="line">` per line. For a newly released song, copy a whole `<article class="song">` and add a row to the song index at the top of that page.
+
 **Choose the YouTube video.** In `index.html`, search for `YOUTUBE` and fill in one attribute on the `.yt` box:
 
 - `data-yt-video="VIDEO_ID"`: the part after `watch?v=` in a video link
@@ -55,7 +57,8 @@ Reference: [Managing a custom domain for your GitHub Pages site](https://docs.gi
 ## What's where
 
 ```
-index.html            the whole page
+index.html            the main page
+lyrics/index.html     lyrics to the released songs (jadewang.me/lyrics/)
 assets/css/site.css   styles (colors and type at the top)
 assets/js/site.js     YouTube click-to-play and the footer year
 assets/img/           artwork, each as .webp plus a .jpg fallback; og-image.jpg is the link preview
