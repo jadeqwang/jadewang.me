@@ -41,7 +41,7 @@ The palette comes from the album artwork and matches the printed MOO card.
 ## Common tasks
 
 - **Tracklist changes:** edit the `<ol class="tracklist">`; status classes are documented in the HTML comment above it and in README.md. Released songs link both the title and "Watch →" to the YouTube video.
-- **Lyrics changes:** edit `lyrics/index.html`. Each song is an `<article class="song">` whose words sit between `LYRICS START: Song` / `LYRICS END: Song` comments: one `<p class="stanza">` per stanza, one `<span class="line">` per line, words verbatim, no section labels (Verse, Chorus), `lang="zh-Hans"` on Chinese. Only released songs, in release order, numbered as in the tracklist; a new song also needs a row in the song index at the top. Moongazing's and the Chaos Monkey rap's English translations are the `class="line gloss"` lines.
+- **Lyrics changes:** edit `lyrics/index.html`. Each song is an `<article class="song">` whose words sit between `LYRICS START: Song` / `LYRICS END: Song` comments: one `<p class="stanza">` per stanza, one `<span class="line">` per line, words verbatim, no section labels (Verse, Chorus), `lang="zh-Hans"` on Chinese. Only released songs, in release order, numbered as in the tracklist; a new song also needs a row in the song index at the top. English translations (Moongazing's Chinese lines, Chaos Monkey's rap, 一通百通 and 听话) are the `class="line gloss"` lines.
 - **New or replaced images:** export both `.webp` and `.jpg` (quality ~82) into `assets/img/`, keep `width`/`height` attributes accurate, and use `loading="lazy"` for anything below the hero.
 - **Link preview image:** `assets/img/og-image.jpg` is 1200×630. If the name or tagline changes, regenerate it to match.
 
