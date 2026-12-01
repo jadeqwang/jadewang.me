@@ -344,8 +344,18 @@ a:hover { color: var(--orange); }
 .line[lang^="zh"], .line [lang^="zh"] { letter-spacing: 0.04em; }
 .gloss { margin: 0 0 0.4em; text-wrap: balance; font-size: 0.8em; line-height: 1.45; letter-spacing: 0; color: var(--muted); } /* translation under a Chinese line */
 .gloss [lang^="zh"] { letter-spacing: 0; }
-.album .more-link { margin: -12px 0; }
-.album .more-link:hover { color: inherit; text-decoration-thickness: 2px; } /* orange text fails contrast on cream */
+/* Lyrics row: closes the tracklist with the same grid as a song row and the heavy rule that opens it. */
+.track-lyrics {
+  width: 100%; max-width: 560px; margin-top: -20px; /* cancels .album-text's gap so it sits flush under the last song */
+  border-top: 0; border-bottom: 1.5px solid var(--navy);
+  font-family: var(--mono); font-size: 14px; letter-spacing: 0.06em; line-height: 1.3;
+  text-decoration: none;
+}
+.track-lyrics .track-title { grid-column: 2; }
+.track-lyrics .track-cta { font-weight: 500; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 1px; }
+.track-lyrics:hover { color: inherit; } /* orange text fails contrast on cream */
+.track-lyrics:hover .track-title { text-decoration: underline; }
+.track-lyrics:hover .track-cta { text-decoration-thickness: 2px; }
 
 @media (max-width: 860px) {
   .song { grid-template-columns: minmax(0, 1fr); }
@@ -360,6 +370,7 @@ a:hover { color: var(--orange); }
   .hero-text { padding-top: 24px; }
   .track { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; font-size: 13px; }
   .track-title { font-size: 16px; }
+  .track-lyrics { font-size: 13px; }
   .track-links { gap: 12px; }
   .about-card img { width: 160px; height: 160px; }
   .about-card h2 { font-size: 40px; }
