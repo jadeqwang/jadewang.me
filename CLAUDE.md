@@ -8,6 +8,7 @@ Notes for Claude Code working on **jadewang.me**: a one-page music site for the 
 - `index.html` holds all content except lyrics. `lyrics/index.html` (served at `/lyrics/`) has the words to the released songs; it shares `site.css`, the header and the footer, and is linked from the closing row of the tracklist (`.track-lyrics`) and from the footer (not the nav, which has no room at 390px). `assets/css/site.css` holds all styles. `assets/js/site.js` is progressive enhancement only, so the page must still work without it.
 - Paths are root-absolute (`/assets/...`) because the site is served at the domain root. Preview with `python3 -m http.server` from the repo root, not by opening the file directly.
 - `CNAME` contains `jadewang.me`. Don't delete it.
+- Short links (redirect pages, `noindex`): `/s/` → Spotify artist page (printed on a sticker QR code, so never change or remove it); `/y/` → YouTube playlist "Jade Wang music videos" starting at Chaos Monkey (`y5LVLYV0izo&list=PLYfyMosbqseI`).
 
 ## Design system (match it; don't introduce new colors or fonts)
 
