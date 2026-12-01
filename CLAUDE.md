@@ -8,7 +8,7 @@ Notes for Claude Code working on **jadewang.me**: a one-page music site for the 
 - `index.html` holds all content except lyrics. `lyrics/index.html` (served at `/lyrics/`) has the words to the released songs; it shares `site.css`, the header and the footer, and is linked from the closing row of the tracklist (`.track-lyrics`) and from the footer (not the nav, which has no room at 390px). `assets/css/site.css` holds all styles. `assets/js/site.js` is progressive enhancement only, so the page must still work without it.
 - Paths are root-absolute (`/assets/...`) because the site is served at the domain root. Preview with `python3 -m http.server` from the repo root, not by opening the file directly.
 - `CNAME` contains `jadewang.me`. Don't delete it.
-- Short links (redirect pages, `noindex`): `/s/` → Spotify artist page (printed on a sticker QR code, so never change or remove it); `/y/` → YouTube playlist "Jade Wang music videos" starting at Chaos Monkey (`y5LVLYV0izo&list=PLYfyMosbqseI`).
+- Short links (redirect pages, `noindex`): `/s/` → Spotify artist page (printed on a sticker QR code, so never change or remove it); `/y/` → YouTube playlist "Jade Wang music videos" (`PLYfyMosbqseI`), starting at whichever video is first in that playlist, currently Chaos Monkey (`y5LVLYV0izo`).
 
 ## Design system (match it; don't introduce new colors or fonts)
 
@@ -41,6 +41,7 @@ The palette comes from the album artwork and matches the printed MOO card.
 
 ## Common tasks
 
+- **Every new song release:** update `/y/index.html` so it starts at the video that is now first in the "Jade Wang music videos" playlist. Swap the `v=` video ID in all four places (meta refresh, canonical, `location.replace`, the fallback link) and keep `&list=PLYfyMosbqseI`. The short link must always open the first video in the playlist.
 - **Tracklist changes:** edit the `<ol class="tracklist">`; status classes are documented in the HTML comment above it and in README.md. Released songs link both the title and "Watch →" to the YouTube video.
 - **Lyrics changes:** edit `lyrics/index.html`. Each song is an `<article class="song">` whose words sit between `LYRICS START: Song` / `LYRICS END: Song` comments: one `<p class="stanza">` per stanza, one `<span class="line">` per line, words verbatim, no section labels (Verse, Chorus), `lang="zh-Hans"` on Chinese. Only released songs, in release order, numbered as in the tracklist; a new song also needs a row in the song index at the top. English translations (Moongazing's Chinese lines, Chaos Monkey's rap, 一通百通 and 听话) are the `class="line gloss"` lines.
 - **New or replaced images:** export both `.webp` and `.jpg` (quality ~82) into `assets/img/`, keep `width`/`height` attributes accurate, and use `loading="lazy"` for anything below the hero.

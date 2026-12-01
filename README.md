@@ -31,6 +31,8 @@ Then open http://localhost:8000. The Spotify player only loads when you're onlin
 
 For a released song, also turn the title into a link to the same video: `<a class="track-title" href="YOUTUBE_LINK">SONG</a>`. Then add the song to the "Rare Earth (album)" playlist in Spotify. The *Listen* player shows that playlist, so it updates on its own.
 
+**Every time a new song is released**, also update the `jadewang.me/y` short link: in `y/index.html`, swap the `v=` video ID (four places) for the video that is now first in the "Jade Wang music videos" YouTube playlist, keeping `&list=PLYfyMosbqseI`. Don't change `s/index.html`: it's printed on a sticker QR code.
+
 **Add or change lyrics.** Edit `lyrics/index.html`. Each song's words sit between its `LYRICS START` and `LYRICS END` comments: one `<p class="stanza">` per stanza and one `<span class="line">` per line. For a newly released song, copy a whole `<article class="song">` and add a row to the song index at the top of that page.
 
 **Choose the YouTube video.** In `index.html`, search for `YOUTUBE` and fill in one attribute on the `.yt` box:
